@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aislamiento Sanitario en la España Rural — Análisis Municipal (8.132 municipios)</title>
+  <meta
+    name="description"
+    content="Visualización interactiva multivariable sobre envejecimiento, renta y accesibilidad hospitalaria en los 8.132 municipios de España (INE, Ministerio de Sanidad, IGN/CNIG)."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <a class="skip-link" href="#dss-explorer">Saltar directamente al explorador interactivo (DSS)</a>
+  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-kicker">Visualización de Datos · Máster en Ingeniería Informática (UOC) · 2026–2027</div>
+      <h1>Envejecimiento, renta y aislamiento sanitario en la España rural</h1>
+      <p class="header-lead">
+        Integración territorial de los <strong data-stat="n_municipios">8.132</strong> municipios de España y los
+        <strong data-stat="n_hospitales">320</strong> hospitales generales de la red pública y concertada sustitutoria
+        para detectar desiertos sanitarios y evaluar la equidad de acceso.
+      </p>
+      <nav class="quick-nav" aria-label="Navegación de secciones">
+        <a href="#scrolly-section">1. Recorrido guiado</a>
+        <a href="#h1-section">2. Doble penalización (H1)</a>
+        <a href="#h2-section">3. Longevidad femenina +80 (H2)</a>
+        <a href="#h3-section">4. Modelos autonómicos (H3)</a>
+        <a href="#dss-explorer">5. Explorador DSS libre</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="app-status" class="status-banner" role="status" aria-live="polite">
+    Cargando geometrías municipales (8.132) y catálogos sanitarios (320 hospitales)...
+  </div>
+
+  <main id="main-content">
+    <!-- BLOQUE 1: SCROLLYTELLING (COPA SUPERIOR DEL MARTINI GLASS) -->
+    <section id="scrolly-section" class="scrolly-wrapper" aria-label="Recorrido narrativo guiado">
+      <div class="scrolly-graphic">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <span id="story-stage-badge" class="stage-badge">Capítulo 1 · Anclaje en León</span>
+            <nav class="story-controls" aria-label="Navegación entre capítulos del recorrido guiado">
+              <button type="button" id="story-prev-btn" class="btn-step" aria-label="Capítulo anterior">
+                &larr; Anterior
+              </button>
+              <span id="story-step-counter" class="step-counter" aria-live="polite">1 / 6</span>
+              <button type="button" id="story-next-btn" class="btn-step" aria-label="Capítulo siguiente">
+                Siguiente &rarr;
+              </button>
+            </nav>
+          </div>
+          <div id="story-legend" class="legend-inline" aria-label="Leyenda del mapa"></div>
+        </div>
+
+        <div id="story-step-dots" class="story-dots" role="group" aria-label="Selector directo de capítulos"></div>
+
+        <div
+          id="story-map-container"
+          class="map-stage"
+          role="region"
+          aria-label="Mapa coroplético interactivo de España a escala municipal"
+        ></div>
+
+        <div id="story-kpi-strip" class="kpi-strip" aria-live="polite"></div>
+      </div>
+
+      <div class="scrolly-steps">
+        <article class="step is-active" data-step="0" tabindex="-1">
+          <span class="step-num">01 / Anclaje en León</span>
+          <h2>Tres municipios, un único hospital de referencia</h2>
+          <p>
+            En el área de salud de León, el Complejo Asistencial Universitario (CAULE,
+            <strong data-stat="caule_camas">789</strong> camas) concentra la atención hospitalaria de agudos.
+            Frente a <strong>León</strong> capital (<strong data-stat="leon_dist">2,38 km</strong>, con CAP, índice
+            <strong data-stat="leon_ind">16,29</strong>), a apenas <strong data-stat="villaq_dist">2,54 km</strong> está
+            <strong>Villaquilambre</strong> (sin punto de urgencias propio, índice <strong data-stat="villaq_ind">29,98</strong>,
+            envejecimiento <strong data-stat="villaq_env">16,2 %</strong>); a <strong data-stat="villasab_dist">16,28 km</strong>,
+            <strong>Villasabariego</strong> multiplica por <strong data-stat="villasab_env_ratio">1,7&times;</strong> ese
+            envejecimiento (<strong data-stat="villasab_env">27,4 %</strong>) y por
+            <strong data-stat="villasab_fem_ratio">2,44&times;</strong> la presencia de mujeres mayores de 80 años
+            (<strong data-stat="villasab_fem">6,7 %</strong> frente a <strong data-stat="villaq_fem">2,7 %</strong>; índice
+            <strong data-stat="villasab_ind">45,61</strong>).
+          </p>
+        </article>
+
+        <article class="step" data-step="1" tabindex="-1">
+          <span class="step-num">02 / Escala nacional</span>
+          <h2>El mapa completo del aislamiento sanitario</h2>
+          <p>
+            Al ampliar el foco a los <strong data-stat="n_municipios">8.132</strong> municipios de España
+            (restringiendo el cálculo geodésico Haversine a cada masa continental o isla, incluida Formentera), el
+            Índice de Aislamiento Sanitario (0–100, calibrado a P99) dibuja un eje continuo de vulnerabilidad en la
+            meseta interior, la frontera oeste y los sistemas montañosos periféricos.
+          </p>
+        </article>
+
+        <article class="step" data-step="2" tabindex="-1">
+          <span class="step-num">03 / Desiertos hospitalarios</span>
+          <h2><span data-stat="n_desiertos">2.405</span> municipios a más de 30 km y sin urgencias de AP</h2>
+          <p>
+            Casi tres de cada diez municipios españoles (<strong data-stat="pct_desiertos">29,6 %</strong>) —donde
+            residen <strong data-stat="pob_desiertos">864.229</strong> habitantes— superan los 30 km en línea recta
+            hasta un hospital general y carecen de dispositivo de urgencias de Atención Primaria (CAP) en su término.
+          </p>
+        </article>
+
+        <article class="step" data-step="3" tabindex="-1">
+          <span class="step-num">04 / Hipótesis 1</span>
+          <h2>La doble penalización: menor renta, mayor edad y más lejos</h2>
+          <p>
+            Aunque la correlación global entre renta y distancia es nula (&rho; = 0,000), el cuadrante crítico que
+            combina envejecimiento &gt; 35 % y renta en el cuartil inferior (&le; <strong data-stat="q1_renta">13.519 €</strong>)
+            concentra <strong data-stat="h1_n">305</strong> municipios (<strong data-stat="h1_pob">197.897</strong> hab.)
+            con distancia mediana de <strong data-stat="h1_dist_grupo">29,73 km</strong> frente a
+            <strong data-stat="h1_dist_resto">22,12 km</strong> en el resto
+            (Mann-Whitney <em>p</em> = <span data-stat="h1_p">4,1&times;10<sup>&minus;14</sup></span>) y una pérdida
+            demográfica decenal mediana del <strong data-stat="h1_var10a">&minus;14,5 %</strong>.
+          </p>
+        </article>
+
+        <article class="step" data-step="4" tabindex="-1">
+          <span class="step-num">05 / Hipótesis 2</span>
+          <h2>Sobrelongevidad femenina +80 en los desiertos</h2>
+          <p>
+            El peso de las mujeres de 80 o más años alcanza una mediana bruta del
+            <strong data-stat="h2_med_desierto">7,83 %</strong> en desiertos hospitalarios frente al
+            <strong data-stat="h2_med_conectado">4,59 %</strong> en municipios conectados
+            (<strong data-stat="h2_diff_bruta">+3,24 pp</strong>, <em>p</em> =
+            <span data-stat="h2_p">1,8&times;10<sup>&minus;249</sup></span>). Gran parte de la brecha responde al mayor
+            envejecimiento estructural rural, pero al controlar por <code>tasa_envejecim</code> (OLS,
+            <em>R</em><sup>2</sup> = <span data-stat="h2_ols_r2">0,5717</span>) persiste un efecto neto residual estadísticamente significativo
+            (<strong data-stat="h2_ols_eff">+0,18 pp</strong>, <em>p</em> = <span data-stat="h2_ols_p">0,0048</span>).
+          </p>
+        </article>
+
+        <article class="step" data-step="5" tabindex="-1">
+          <span class="step-num">06 / Hipótesis 3 y efecto frontera</span>
+          <h2>Modelos autonómicos y <span data-stat="n_frontera">761</span> municipios en frontera</h2>
+          <p>
+            Con densidad y envejecimiento análogos, Asturias mantiene una distancia ponderada para mayores de 65 años
+            de <strong data-stat="ast_dist65">6,64 km</strong> frente a <strong data-stat="gal_dist65">11,84 km</strong>
+            en Galicia. A escala estatal, <strong data-stat="n_frontera">761</strong> municipios
+            (<strong data-stat="pct_frontera">9,36 %</strong>) tienen su hospital físicamente más próximo en otra
+            comunidad autónoma.
+          </p>
+          <div class="step-inline-actions">
+            <button type="button" id="btn-focus-frontera" class="btn-inline is-selected">
+              Ver 761 municipios en frontera
+            </button>
+            <button type="button" id="btn-focus-ast-gal" class="btn-inline">
+              Enfocar comparativa Asturias vs. Galicia
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: SECCIONES ANALÍTICAS H1, H2, H3 -->
+    <section id="h1-section" class="analysis-section">
+      <div class="section-head">
+        <span class="section-tag">Hipótesis 1</span>
+        <h2>La doble penalización: renta neta, envejecimiento y distancia hospitalaria</h2>
+        <p>Alterna entre densidad hexagonal (Hexbin) y dispersión Canvas con brushing bidireccional conectado al mapa y al explorador.</p>
+      </div>
+      <div id="chart-h1-container" class="chart-card"></div>
+    </section>
+
+    <section id="h2-section" class="analysis-section">
+      <div class="section-head">
+        <span class="section-tag">Hipótesis 2</span>
+        <h2>Feminización de la longevidad extrema (&ge;80 años) en desiertos sanitarios</h2>
+        <p>Compara la brecha bruta con los estratos controlados por banda de envejecimiento, tamaño poblacional y curva de mediana móvil.</p>
+      </div>
+      <div id="chart-h2-container" class="chart-card"></div>
+    </section>
+
+    <section id="h3-section" class="analysis-section">
+      <div class="section-head">
+        <span class="section-tag">Hipótesis 3</span>
+        <h2>Divergencia entre modelos autonómicos de red hospitalaria y atención primaria</h2>
+        <p>Agregaciones ponderadas por población +65, camas deduplicadas (320 hospitales) y corrección del artefacto SIAP (consultorios vs. centros totales de AP).</p>
+      </div>
+      <div id="chart-h3-container" class="chart-card"></div>
+    </section>
+
+    <!-- BLOQUE 3: EXPLORADOR DSS LIBRE (BASE DEL MARTINI GLASS) -->
+    <section id="dss-explorer" class="dss-section" aria-label="Explorador analítico DSS">
+      <div class="section-head">
+        <span class="section-tag">Sistema de Soporte a la Decisión (DSS)</span>
+        <h2>Explorador municipal interactivo y tabla accesible</h2>
+        <p>Combina filtros territoriales, demográficos y sanitarios; haz clic en cualquier municipio para inspeccionar su ficha y su hospital de referencia.</p>
+      </div>
+      <div id="dss-root" class="dss-layout"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Metodología y limitaciones clave</h3>
+        <ul>
+          <li><strong>Distancias geodésicas (Haversine, r = 6.371 km):</strong> trazado en línea recta restringido a cada masa terrestre o isla (sin cruces marítimos); en zonas de montaña el tiempo real por carretera es superior.</li>
+          <li><strong>Secreto estadístico ADRH (2024):</strong> imputación jerárquica por mediana provincial/tramo solo en celdas con secreto <code>.</code> (80 en renta, 1.419 en pensiones); los 252 municipios forales del País Vasco (<code>..</code>) se conservan como <code>NaN</code> (0 casos en H1 y 0 en desiertos).</li>
+          <li><strong>Casos límite y complejos hospitalarios:</strong> las tasas de municipios con <code>pob_total &lt; 50</code> presentan alta volatilidad (ej. Jaramillo Quemado, 12 hab., 0,0 % &ge;65). El <em>Hospital Los Montalvos</em> (183 de 997 camas del complejo CAUSA, 199 municipios asignados) figura individualizado en el CNH y aparece anotado en tooltips.</li>
+          <li><strong>No aditividad:</strong> <code>camas_hosp_ref</code> no se suma a escala municipal; las agregaciones regionales de renta y distancia se ponderan por <code>pob_total</code> y <code>pob_65_mas</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fuentes y licencias</h3>
+        <ul>
+          <li><strong>Código fuente:</strong> Licencia MIT · Daniel Vinuesa Sánchez (UOC).</li>
+          <li><strong>INE (2015–2025 / ADRH 2024):</strong> Instituto Nacional de Estadística (INE), www.ine.es (CC BY 4.0).</li>
+          <li><strong>IGN / CNIG:</strong> Obra derivada de NGMEP / BDLJE / BTN-POI CC-BY 4.0 ign.es.</li>
+          <li><strong>Ministerio de Sanidad (CNH 2025 / SIAP 2026):</strong> Reutilización de la Información del Sector Público (RISP, Ley 37/2007).</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

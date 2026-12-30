@@ -1,0 +1,921 @@
+{
+  "nacionales": {
+    "n_municipios": 8132,
+    "pob_total": 49128297,
+    "pob_65_mas": 10178625,
+    "pob_80_mas_muj": 1892757,
+    "superficie_km2": 504789.0,
+    "n_hospitales": 320,
+    "n_hosp_publica": 283,
+    "n_hosp_concierto": 37,
+    "n_sin_cap": 6384,
+    "n_con_cap": 1748,
+    "n_desiertos": 2405,
+    "pob_desiertos": 864229,
+    "pob65_desiertos": 272052,
+    "n_efecto_frontera": 761,
+    "pct_efecto_frontera": 9.36,
+    "dist_mediana_mun_km": 22.54,
+    "dist_pond_65_nac_km": 8.15,
+    "renta_pond_pob_nac": 15948.2
+  },
+  "calibracion": {
+    "d_min": 0.116,
+    "d_p99": 69.546,
+    "d_max": 94.818,
+    "env_min": 0.0,
+    "env_p99": 58.93,
+    "env_max": 87.5,
+    "q1_renta": 13519.2
+  },
+  "h1": {
+    "n_grupo": 305,
+    "pob_grupo": 197897,
+    "dist_med_grupo": 29.73,
+    "dist_med_resto": 22.12,
+    "ind_med_grupo": 60.94,
+    "ind_med_resto": 48.19,
+    "pension_med_grupo": 36.6,
+    "pension_med_resto": 25.5,
+    "var10a_med_grupo": -14.5,
+    "var10a_med_resto": -3.1,
+    "mann_whitney_u": 1494027.0,
+    "p_value": 4.0571866024610595e-14
+  },
+  "h2": {
+    "global": {
+      "desierto": {
+        "n": 2405,
+        "min": 0.0,
+        "p10": 3.66,
+        "w_low": 0.0,
+        "q1": 5.37,
+        "median": 7.83,
+        "mean": 8.24,
+        "q3": 10.49,
+        "w_high": 17.86,
+        "p90": 13.42,
+        "max": 37.86
+      },
+      "conectado": {
+        "n": 5727,
+        "min": 0.0,
+        "p10": 2.39,
+        "w_low": 0.0,
+        "q1": 3.32,
+        "median": 4.59,
+        "mean": 5.33,
+        "q3": 6.67,
+        "w_high": 11.68,
+        "p90": 9.31,
+        "max": 32.65
+      },
+      "mann_whitney_u": 10144103.0,
+      "p_value": 1.7866711859227542e-249
+    },
+    "por_banda_env": [
+      {
+        "banda": "<=20%",
+        "desierto": {
+          "n": 61,
+          "min": 0.0,
+          "p10": 0.0,
+          "w_low": 0.0,
+          "q1": 1.96,
+          "median": 3.0,
+          "mean": 2.98,
+          "q3": 3.9,
+          "w_high": 5.97,
+          "p90": 4.76,
+          "max": 7.69
+        },
+        "conectado": {
+          "n": 1390,
+          "min": 0.0,
+          "p10": 1.63,
+          "w_low": 0.55,
+          "q1": 2.17,
+          "median": 2.79,
+          "mean": 2.75,
+          "q3": 3.3,
+          "w_high": 4.88,
+          "p90": 3.72,
+          "max": 9.52
+        },
+        "p_value": 0.05872877477249009
+      },
+      {
+        "banda": "20-30%",
+        "desierto": {
+          "n": 512,
+          "min": 0.0,
+          "p10": 2.84,
+          "w_low": 1.01,
+          "q1": 3.88,
+          "median": 5.02,
+          "mean": 5.15,
+          "q3": 6.16,
+          "w_high": 9.52,
+          "p90": 7.82,
+          "max": 15.71
+        },
+        "conectado": {
+          "n": 2502,
+          "min": 0.0,
+          "p10": 3.16,
+          "w_low": 1.53,
+          "q1": 3.8,
+          "median": 4.51,
+          "mean": 4.63,
+          "q3": 5.39,
+          "w_high": 7.75,
+          "p90": 6.33,
+          "max": 12.12
+        },
+        "p_value": 1.384406472964584e-09
+      },
+      {
+        "banda": "30-40%",
+        "desierto": {
+          "n": 929,
+          "min": 0.0,
+          "p10": 4.43,
+          "w_low": 1.08,
+          "q1": 6.03,
+          "median": 7.76,
+          "mean": 7.83,
+          "q3": 9.48,
+          "w_high": 14.55,
+          "p90": 11.5,
+          "max": 33.33
+        },
+        "conectado": {
+          "n": 1277,
+          "min": 0.0,
+          "p10": 4.65,
+          "w_low": 1.8,
+          "q1": 5.92,
+          "median": 7.27,
+          "mean": 7.35,
+          "q3": 8.68,
+          "w_high": 12.79,
+          "p90": 10.16,
+          "max": 17.44
+        },
+        "p_value": 1.643593232436561e-05
+      },
+      {
+        "banda": ">40%",
+        "desierto": {
+          "n": 903,
+          "min": 0.0,
+          "p10": 5.72,
+          "w_low": 1.79,
+          "q1": 8.16,
+          "median": 10.53,
+          "mean": 10.78,
+          "q3": 13.16,
+          "w_high": 20.45,
+          "p90": 15.96,
+          "max": 37.86
+        },
+        "conectado": {
+          "n": 558,
+          "min": 0.0,
+          "p10": 4.89,
+          "w_low": 2.27,
+          "q1": 7.86,
+          "median": 10.26,
+          "mean": 10.3,
+          "q3": 12.5,
+          "w_high": 19.44,
+          "p90": 15.22,
+          "max": 32.65
+        },
+        "p_value": 0.019605665663707125
+      }
+    ],
+    "por_tramo": [
+      {
+        "tramo": "<=100",
+        "desierto": {
+          "n": 918,
+          "min": 0.0,
+          "p10": 2.5,
+          "w_low": 0.0,
+          "q1": 5.13,
+          "median": 8.23,
+          "mean": 8.59,
+          "q3": 11.68,
+          "w_high": 21.05,
+          "p90": 15.0,
+          "max": 33.33
+        },
+        "conectado": {
+          "n": 492,
+          "min": 0.0,
+          "p10": 2.25,
+          "w_low": 0.0,
+          "q1": 4.25,
+          "median": 6.9,
+          "mean": 7.49,
+          "q3": 10.32,
+          "w_high": 19.15,
+          "p90": 13.19,
+          "max": 32.65
+        }
+      },
+      {
+        "tramo": "101-1.000",
+        "desierto": {
+          "n": 1295,
+          "min": 0.83,
+          "p10": 4.3,
+          "w_low": 0.83,
+          "q1": 5.79,
+          "median": 8.02,
+          "mean": 8.32,
+          "q3": 10.26,
+          "w_high": 16.89,
+          "p90": 12.82,
+          "max": 37.86
+        },
+        "conectado": {
+          "n": 2270,
+          "min": 0.0,
+          "p10": 2.88,
+          "w_low": 0.0,
+          "q1": 4.02,
+          "median": 5.71,
+          "mean": 6.29,
+          "q3": 8.03,
+          "w_high": 13.87,
+          "p90": 10.31,
+          "max": 31.94
+        }
+      },
+      {
+        "tramo": "1.001-10.000",
+        "desierto": {
+          "n": 191,
+          "min": 1.67,
+          "p10": 3.67,
+          "w_low": 1.67,
+          "q1": 4.44,
+          "median": 5.54,
+          "mean": 6.11,
+          "q3": 7.6,
+          "w_high": 11.68,
+          "p90": 9.36,
+          "max": 14.55
+        },
+        "conectado": {
+          "n": 2183,
+          "min": 0.42,
+          "p10": 2.35,
+          "w_low": 0.42,
+          "q1": 3.2,
+          "median": 4.18,
+          "mean": 4.55,
+          "q3": 5.5,
+          "w_high": 8.94,
+          "p90": 7.17,
+          "max": 14.36
+        }
+      },
+      {
+        "tramo": "10.001-50.000",
+        "desierto": {
+          "n": 1,
+          "min": 3.31,
+          "p10": 3.31,
+          "w_low": 3.31,
+          "q1": 3.31,
+          "median": 3.31,
+          "mean": 3.31,
+          "q3": 3.31,
+          "w_high": 3.31,
+          "p90": 3.31,
+          "max": 3.31
+        },
+        "conectado": {
+          "n": 629,
+          "min": 0.78,
+          "p10": 1.94,
+          "w_low": 0.78,
+          "q1": 2.64,
+          "median": 3.29,
+          "mean": 3.37,
+          "q3": 3.99,
+          "w_high": 5.98,
+          "p90": 4.75,
+          "max": 7.59
+        }
+      },
+      {
+        "tramo": ">50.000",
+        "desierto": {
+          "n": 0
+        },
+        "conectado": {
+          "n": 153,
+          "min": 1.22,
+          "p10": 2.0,
+          "w_low": 1.22,
+          "q1": 2.69,
+          "median": 3.36,
+          "mean": 3.49,
+          "q3": 4.28,
+          "w_high": 6.34,
+          "p90": 5.18,
+          "max": 6.87
+        }
+      }
+    ]
+  },
+  "anclas_leon": [
+    {
+      "cod_ine": "24089",
+      "nombre_mun": "León",
+      "provincia": "León",
+      "pob_total": 124091,
+      "densidad_pob": 3179.004,
+      "tasa_envejecim": 28.7877444778,
+      "tasa_fem_80": 6.3413140357,
+      "renta_media_per": 17623.0,
+      "pct_ing_pension": 28.6,
+      "var_pob_10a": -3.4197328994,
+      "dist_hosp_km": 2.38,
+      "tiene_cap": true,
+      "num_consultorios": 2,
+      "ind_aislamiento": 16.29,
+      "nombre_hosp_ref": "Hospital de León. Complejo Asistencial Universitario de León.",
+      "camas_hosp_ref": 789
+    },
+    {
+      "cod_ine": "24222",
+      "nombre_mun": "Villaquilambre",
+      "provincia": "León",
+      "pob_total": 18968,
+      "densidad_pob": 359.969,
+      "tasa_envejecim": 16.1746098693,
+      "tasa_fem_80": 2.7309152256,
+      "renta_media_per": 16117.0,
+      "pct_ing_pension": 17.2,
+      "var_pob_10a": 1.5578834273,
+      "dist_hosp_km": 2.544,
+      "tiene_cap": false,
+      "num_consultorios": 7,
+      "ind_aislamiento": 29.98,
+      "nombre_hosp_ref": "Hospital de León. Complejo Asistencial Universitario de León.",
+      "camas_hosp_ref": 789
+    },
+    {
+      "cod_ine": "24225",
+      "nombre_mun": "Villasabariego",
+      "provincia": "León",
+      "pob_total": 1155,
+      "densidad_pob": 19.297,
+      "tasa_envejecim": 27.4458874459,
+      "tasa_fem_80": 6.6666666667,
+      "renta_media_per": 16625.0,
+      "pct_ing_pension": 25.3,
+      "var_pob_10a": -1.7021276596,
+      "dist_hosp_km": 16.281,
+      "tiene_cap": false,
+      "num_consultorios": 11,
+      "ind_aislamiento": 45.61,
+      "nombre_hosp_ref": "Hospital de León. Complejo Asistencial Universitario de León.",
+      "camas_hosp_ref": 789
+    }
+  ],
+  "top10_aislamiento": [
+    {
+      "cod_ine": "37190",
+      "nombre_mun": "Mieza",
+      "provincia": "Salamanca",
+      "pob_total": 170,
+      "densidad_pob": 4.895,
+      "tasa_envejecim": 63.5294117647,
+      "tasa_fem_80": 14.7058823529,
+      "renta_media_per": 16133.0,
+      "pct_ing_pension": 49.1,
+      "var_pob_10a": -25.1101321586,
+      "dist_hosp_km": 83.903,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 100.0,
+      "nombre_hosp_ref": "Hospital Los Montalvos. Complejo Asistencial Universitario de Salamanca.",
+      "camas_hosp_ref": 183
+    },
+    {
+      "cod_ine": "37275",
+      "nombre_mun": "Saldeana",
+      "provincia": "Salamanca",
+      "pob_total": 96,
+      "densidad_pob": 4.639,
+      "tasa_envejecim": 67.7083333333,
+      "tasa_fem_80": 12.5,
+      "renta_media_per": 15782.0,
+      "pct_ing_pension": 28.3,
+      "var_pob_10a": -23.2,
+      "dist_hosp_km": 76.185,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 100.0,
+      "nombre_hosp_ref": "Hospital Los Montalvos. Complejo Asistencial Universitario de Salamanca.",
+      "camas_hosp_ref": 183
+    },
+    {
+      "cod_ine": "37005",
+      "nombre_mun": "Alameda de Gardón, La",
+      "provincia": "Salamanca",
+      "pob_total": 67,
+      "densidad_pob": 2.075,
+      "tasa_envejecim": 61.1940298507,
+      "tasa_fem_80": 10.447761194,
+      "renta_media_per": 13879.0,
+      "pct_ing_pension": 28.3,
+      "var_pob_10a": -24.7191011236,
+      "dist_hosp_km": 75.641,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 100.0,
+      "nombre_hosp_ref": "Hospital Ciudad de Coria",
+      "camas_hosp_ref": 108
+    },
+    {
+      "cod_ine": "34140",
+      "nombre_mun": "Puebla de Valdavia, La",
+      "provincia": "Palencia",
+      "pob_total": 79,
+      "densidad_pob": 2.678,
+      "tasa_envejecim": 59.4936708861,
+      "tasa_fem_80": 11.3924050633,
+      "renta_media_per": 16372.0,
+      "pct_ing_pension": 22.8,
+      "var_pob_10a": -27.5229357798,
+      "dist_hosp_km": 75.258,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 100.0,
+      "nombre_hosp_ref": "Hospital Rio Carrión. Complejo Asistencial Universitario de Palencia.",
+      "camas_hosp_ref": 376
+    },
+    {
+      "cod_ine": "37101",
+      "nombre_mun": "Cerralbo",
+      "provincia": "Salamanca",
+      "pob_total": 108,
+      "densidad_pob": 2.093,
+      "tasa_envejecim": 64.8148148148,
+      "tasa_fem_80": 21.2962962963,
+      "renta_media_per": 14087.0,
+      "pct_ing_pension": 47.0,
+      "var_pob_10a": -41.0112359551,
+      "dist_hosp_km": 71.176,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 100.0,
+      "nombre_hosp_ref": "Hospital Los Montalvos. Complejo Asistencial Universitario de Salamanca.",
+      "camas_hosp_ref": 183
+    },
+    {
+      "cod_ine": "19261",
+      "nombre_mun": "Sotodosos",
+      "provincia": "Guadalajara",
+      "pob_total": 29,
+      "densidad_pob": 1.002,
+      "tasa_envejecim": 58.6206896552,
+      "tasa_fem_80": 13.7931034483,
+      "renta_media_per": 17690.0,
+      "pct_ing_pension": 27.7,
+      "var_pob_10a": -26.8292682927,
+      "dist_hosp_km": 72.21,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 99.84,
+      "nombre_hosp_ref": "Hospital Universitario de Guadalajara",
+      "camas_hosp_ref": 496
+    },
+    {
+      "cod_ine": "34170",
+      "nombre_mun": "Santibáñez de Ecla",
+      "provincia": "Palencia",
+      "pob_total": 42,
+      "densidad_pob": 1.645,
+      "tasa_envejecim": 57.1428571429,
+      "tasa_fem_80": 19.0476190476,
+      "renta_media_per": 17044.0,
+      "pct_ing_pension": 22.8,
+      "var_pob_10a": -35.3846153846,
+      "dist_hosp_km": 69.549,
+      "tiene_cap": false,
+      "num_consultorios": 2,
+      "ind_aislamiento": 99.09,
+      "nombre_hosp_ref": "Hospital Universitario de Burgos. Complejo Asistencial Universitario de Burgos",
+      "camas_hosp_ref": 777
+    },
+    {
+      "cod_ine": "37367",
+      "nombre_mun": "Villasbuenas",
+      "provincia": "Salamanca",
+      "pob_total": 158,
+      "densidad_pob": 3.999,
+      "tasa_envejecim": 56.9620253165,
+      "tasa_fem_80": 12.0253164557,
+      "renta_media_per": 16540.0,
+      "pct_ing_pension": 41.8,
+      "var_pob_10a": -24.4019138756,
+      "dist_hosp_km": 73.432,
+      "tiene_cap": false,
+      "num_consultorios": 2,
+      "ind_aislamiento": 99.0,
+      "nombre_hosp_ref": "Hospital Los Montalvos. Complejo Asistencial Universitario de Salamanca.",
+      "camas_hosp_ref": 183
+    },
+    {
+      "cod_ine": "19087",
+      "nombre_mun": "Cincovillas",
+      "provincia": "Guadalajara",
+      "pob_total": 21,
+      "densidad_pob": 1.28,
+      "tasa_envejecim": 57.1428571429,
+      "tasa_fem_80": 19.0476190476,
+      "renta_media_per": 16987.0,
+      "pct_ing_pension": 27.7,
+      "var_pob_10a": -9.0909090909,
+      "dist_hosp_km": 69.381,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 98.97,
+      "nombre_hosp_ref": "Hospital Santa Barbara ,Complejo Asistencial de Soria",
+      "camas_hosp_ref": 232
+    },
+    {
+      "cod_ine": "19010",
+      "nombre_mun": "Alcolea de las Peñas",
+      "provincia": "Guadalajara",
+      "pob_total": 7,
+      "densidad_pob": 0.42,
+      "tasa_envejecim": 85.7142857143,
+      "tasa_fem_80": 14.2857142857,
+      "renta_media_per": 16987.0,
+      "pct_ing_pension": 27.7,
+      "var_pob_10a": -46.1538461538,
+      "dist_hosp_km": 67.763,
+      "tiene_cap": false,
+      "num_consultorios": 1,
+      "ind_aislamiento": 98.72,
+      "nombre_hosp_ref": "Hospital Santa Barbara ,Complejo Asistencial de Soria",
+      "camas_hosp_ref": 232
+    }
+  ],
+  "tramos_orden": [
+    "<=100",
+    "101-1.000",
+    "1.001-10.000",
+    "10.001-50.000",
+    ">50.000"
+  ],
+  "ccaa_list": [
+    {
+      "codauto": "01",
+      "ccaa": "Andalucía"
+    },
+    {
+      "codauto": "02",
+      "ccaa": "Aragón"
+    },
+    {
+      "codauto": "03",
+      "ccaa": "Asturias, Principado de"
+    },
+    {
+      "codauto": "04",
+      "ccaa": "Balears, Illes"
+    },
+    {
+      "codauto": "05",
+      "ccaa": "Canarias"
+    },
+    {
+      "codauto": "06",
+      "ccaa": "Cantabria"
+    },
+    {
+      "codauto": "07",
+      "ccaa": "Castilla y León"
+    },
+    {
+      "codauto": "08",
+      "ccaa": "Castilla-La Mancha"
+    },
+    {
+      "codauto": "09",
+      "ccaa": "Cataluña"
+    },
+    {
+      "codauto": "18",
+      "ccaa": "Ceuta"
+    },
+    {
+      "codauto": "10",
+      "ccaa": "Comunitat Valenciana"
+    },
+    {
+      "codauto": "11",
+      "ccaa": "Extremadura"
+    },
+    {
+      "codauto": "12",
+      "ccaa": "Galicia"
+    },
+    {
+      "codauto": "13",
+      "ccaa": "Madrid, Comunidad de"
+    },
+    {
+      "codauto": "19",
+      "ccaa": "Melilla"
+    },
+    {
+      "codauto": "14",
+      "ccaa": "Murcia, Región de"
+    },
+    {
+      "codauto": "15",
+      "ccaa": "Navarra, Comunidad Foral de"
+    },
+    {
+      "codauto": "16",
+      "ccaa": "País Vasco"
+    },
+    {
+      "codauto": "17",
+      "ccaa": "Rioja, La"
+    }
+  ],
+  "provincias_list": [
+    {
+      "cpro": "02",
+      "provincia": "Albacete",
+      "codauto": "08"
+    },
+    {
+      "cpro": "03",
+      "provincia": "Alicante/Alacant",
+      "codauto": "10"
+    },
+    {
+      "cpro": "04",
+      "provincia": "Almería",
+      "codauto": "01"
+    },
+    {
+      "cpro": "01",
+      "provincia": "Araba/Álava",
+      "codauto": "16"
+    },
+    {
+      "cpro": "33",
+      "provincia": "Asturias",
+      "codauto": "03"
+    },
+    {
+      "cpro": "06",
+      "provincia": "Badajoz",
+      "codauto": "11"
+    },
+    {
+      "cpro": "07",
+      "provincia": "Balears, Illes",
+      "codauto": "04"
+    },
+    {
+      "cpro": "08",
+      "provincia": "Barcelona",
+      "codauto": "09"
+    },
+    {
+      "cpro": "48",
+      "provincia": "Bizkaia",
+      "codauto": "16"
+    },
+    {
+      "cpro": "09",
+      "provincia": "Burgos",
+      "codauto": "07"
+    },
+    {
+      "cpro": "39",
+      "provincia": "Cantabria",
+      "codauto": "06"
+    },
+    {
+      "cpro": "12",
+      "provincia": "Castellón/Castelló",
+      "codauto": "10"
+    },
+    {
+      "cpro": "51",
+      "provincia": "Ceuta",
+      "codauto": "18"
+    },
+    {
+      "cpro": "13",
+      "provincia": "Ciudad Real",
+      "codauto": "08"
+    },
+    {
+      "cpro": "15",
+      "provincia": "Coruña, A",
+      "codauto": "12"
+    },
+    {
+      "cpro": "16",
+      "provincia": "Cuenca",
+      "codauto": "08"
+    },
+    {
+      "cpro": "10",
+      "provincia": "Cáceres",
+      "codauto": "11"
+    },
+    {
+      "cpro": "11",
+      "provincia": "Cádiz",
+      "codauto": "01"
+    },
+    {
+      "cpro": "14",
+      "provincia": "Córdoba",
+      "codauto": "01"
+    },
+    {
+      "cpro": "20",
+      "provincia": "Gipuzkoa",
+      "codauto": "16"
+    },
+    {
+      "cpro": "17",
+      "provincia": "Girona",
+      "codauto": "09"
+    },
+    {
+      "cpro": "18",
+      "provincia": "Granada",
+      "codauto": "01"
+    },
+    {
+      "cpro": "19",
+      "provincia": "Guadalajara",
+      "codauto": "08"
+    },
+    {
+      "cpro": "21",
+      "provincia": "Huelva",
+      "codauto": "01"
+    },
+    {
+      "cpro": "22",
+      "provincia": "Huesca",
+      "codauto": "02"
+    },
+    {
+      "cpro": "23",
+      "provincia": "Jaén",
+      "codauto": "01"
+    },
+    {
+      "cpro": "24",
+      "provincia": "León",
+      "codauto": "07"
+    },
+    {
+      "cpro": "25",
+      "provincia": "Lleida",
+      "codauto": "09"
+    },
+    {
+      "cpro": "27",
+      "provincia": "Lugo",
+      "codauto": "12"
+    },
+    {
+      "cpro": "28",
+      "provincia": "Madrid",
+      "codauto": "13"
+    },
+    {
+      "cpro": "52",
+      "provincia": "Melilla",
+      "codauto": "19"
+    },
+    {
+      "cpro": "30",
+      "provincia": "Murcia",
+      "codauto": "14"
+    },
+    {
+      "cpro": "29",
+      "provincia": "Málaga",
+      "codauto": "01"
+    },
+    {
+      "cpro": "31",
+      "provincia": "Navarra",
+      "codauto": "15"
+    },
+    {
+      "cpro": "32",
+      "provincia": "Ourense",
+      "codauto": "12"
+    },
+    {
+      "cpro": "34",
+      "provincia": "Palencia",
+      "codauto": "07"
+    },
+    {
+      "cpro": "35",
+      "provincia": "Palmas, Las",
+      "codauto": "05"
+    },
+    {
+      "cpro": "36",
+      "provincia": "Pontevedra",
+      "codauto": "12"
+    },
+    {
+      "cpro": "26",
+      "provincia": "Rioja, La",
+      "codauto": "17"
+    },
+    {
+      "cpro": "37",
+      "provincia": "Salamanca",
+      "codauto": "07"
+    },
+    {
+      "cpro": "38",
+      "provincia": "Santa Cruz de Tenerife",
+      "codauto": "05"
+    },
+    {
+      "cpro": "40",
+      "provincia": "Segovia",
+      "codauto": "07"
+    },
+    {
+      "cpro": "41",
+      "provincia": "Sevilla",
+      "codauto": "01"
+    },
+    {
+      "cpro": "42",
+      "provincia": "Soria",
+      "codauto": "07"
+    },
+    {
+      "cpro": "43",
+      "provincia": "Tarragona",
+      "codauto": "09"
+    },
+    {
+      "cpro": "44",
+      "provincia": "Teruel",
+      "codauto": "02"
+    },
+    {
+      "cpro": "45",
+      "provincia": "Toledo",
+      "codauto": "08"
+    },
+    {
+      "cpro": "46",
+      "provincia": "Valencia/València",
+      "codauto": "10"
+    },
+    {
+      "cpro": "47",
+      "provincia": "Valladolid",
+      "codauto": "07"
+    },
+    {
+      "cpro": "49",
+      "provincia": "Zamora",
+      "codauto": "07"
+    },
+    {
+      "cpro": "50",
+      "provincia": "Zaragoza",
+      "codauto": "02"
+    },
+    {
+      "cpro": "05",
+      "provincia": "Ávila",
+      "codauto": "07"
+    }
+  ]
+}
